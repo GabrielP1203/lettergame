@@ -1,0 +1,19 @@
+GAMEVAULT — V0.8 | Lançamentos, similares, avaliações e diagnóstico
+
+ATUALIZAÇÃO DA V0.5 CORRIGIDA, V0.6 OU V0.7
+1. Pare o Node.js (Ctrl+C). Faça uma cópia da pasta atual.
+2. Extraia este ZIP e copie seus arquivos para a raiz da pasta gamevault, substituindo os correspondentes. Preserve .env, .gitignore, data/games.json, games.js e import-catalog.mjs.
+3. Execute npm test (opcional) e npm start. O terminal deve mostrar GameVault V0.8.0.
+4. Abra http://localhost:3000/api/version (version deve ser 0.8.0) e http://localhost:3000/api/igdb-status para diagnosticar.
+5. Abra http://localhost:3000/#explorar e pressione Ctrl+F5. A página deve mostrar a versão do servidor e três filtros.
+
+Mudanças:
+- Em destaque: títulos com capa ordenados por volume de avaliações na IGDB, não popularidade semanal nem avaliações do GameVault. Catálogo completo: mantém acesso à base aberta.
+- Calendário: datas previstas cadastradas na IGDB por mês, com opção de adicionar ao backlog. Datas sujeitas a mudança; jogos sem data não aparecem.
+- Jogos semelhantes: sugestões da IGDB, quando disponíveis.
+- Avaliações opcionais por categoria no diário e nas reviews: valores de meia estrela persistem; exibição arredondada. Não alteram nota geral.
+- Diagnóstico de versão, atualização de campos da API e redução de cache de arquivos estáticos.
+
+Dados pessoais: continua usando as mesmas chaves de localStorage; mantenha localhost:3000. Não apague .env nem data. Não exponha as credenciais nem o arquivo .env. O servidor usa somente arquivos estáticos permitidos. O responsável autorizado pela API deve administrar as credenciais.
+
+Testes realizados: sintaxe, testes locais de notas e funcionalidades anteriores, HTTP real sem credenciais e respostas IGDB simuladas para destaques, calendário e similares. Não houve teste de navegador nem chamada real da IGDB com credenciais. Algumas duplicatas, informações ausentes e classificações incompletas podem persistir. A rede social continua local, sem contas reais. A licença comercial da API deve ser confirmada antes de monetizar.

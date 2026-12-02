@@ -1,11 +1,12 @@
 {
   "name": "gamevault",
-  "version": "0.5.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node --env-file-if-exists=.env server.mjs",
-    "catalog:import": "node import-catalog.mjs"
+    "catalog:import": "node import-catalog.mjs",
+    "test": "node test-v08.mjs"
   },
   "engines": {
     "node": ">=22.9"
