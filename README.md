@@ -31,7 +31,7 @@ Inspirado no Letterboxd, o **Larplay** é uma plataforma criada para gamers e en
 
 Este projeto foi idealizado e desenvolvido em conjunto por:
 
-* **Miguel Furlanis** – *Função (ex: Front-end & UI/UX)* – [miguelfurlanisdev](https://github.com/miguelfurlanisdev)
+* **Miguel Furlanis** – *Função (ex: Front-end & UI/UX)* – [@miguelfurlanisdev](https://github.com/miguelfurlanisdev)
 * **Gabriel Pereira** – *Função (ex: Back-end & Banco de Dados)* – [@GabrielP1203](https://github.com/GabrielP1203)
 * **João Victor** – *Função (ex: Integração de API & Testes)* – [@github-amigo2](https://github.com/)
 * **Gabriel Candiani** – *Função (ex: Front-end & Comunidade)* – [@GabrielCandiani](https://github.com/GabrielCandiani)
