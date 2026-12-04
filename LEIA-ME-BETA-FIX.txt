@@ -1,0 +1,36 @@
+GAMEVAULT V0.10.2 — BETA ACCESS FIX
+
+Atualização incremental sobre Violet Awards Art + Radar. Não substitua a pasta inteira.
+Arquivos: server.mjs, beta-access.mjs, beta-entry.html, beta-entry.js, app.js,
+index.html, package.json, package-lock.json, test-beta.mjs, test-awards.mjs.
+Preserve .env, .gitignore, .git, data, social.js, style.css, news.mjs e demais arquivos.
+Não há migração SQL, novas dependências nem novas variáveis obrigatórias.
+
+Teste local: pare o servidor e execute no Git Bash:
+  BETA_PASSWORD='codigo-local-de-teste-2026' npm start
+Abra http://localhost:3000/ em janela anônima. Teste código errado, código correto,
+recarregamento e nova janela privada. Execute node test-beta.mjs com o servidor
+local parado (a suíte também inicia um servidor de teste em porta independente).
+O código acima é fictício, apenas local; não use no Render.
+
+Em produção: mantenha o BETA_PASSWORD forte já configurado no Render, com pelo
+menos 20 caracteres. Não coloque a senha no código nem no GitHub. O usuário
+'beta' deixa de ser necessário. A sessão expira após 24 horas; o cookie é
+assinado, HttpOnly, SameSite=Lax e Secure no Render. Alterar BETA_PASSWORD
+invalida os cookies anteriores. Há limite global de 40 falhas por minuto por
+instância; reinicializações zeram esse contador. A API e os arquivos do site
+continuam restritos. Apenas /healthz e os recursos da entrada são públicos.
+A aprovação das contas no Supabase permanece independente.
+
+Para publicar: teste localmente, revise git status, git diff e git diff --check,
+confirme que .env não está rastreado, faça commit dos arquivos da atualização
+e integre à main sem force push. Faça deploy do commit atualizado no Render.
+Teste em iPhone/Safari e Android/Chrome, com e sem cookie, e teste links de
+recuperação e listas compartilhadas. O formulário recarrega a mesma URL para
+preservar o fragmento; requer JavaScript. Se a sessão expirar, recarregue a página
+para entrar novamente. O repouso da instância gratuita do Render continua.
+
+Validação: testes automatizados de HTTP real local e formulário simulado,
+mais as cinco suítes anteriores, passaram. O navegador Chromium deste ambiente
+bloqueou acesso ao localhost por política administrativa; Safari e Render reais
+não foram testados. Não há garantia de resolver todas as falhas de rede.
