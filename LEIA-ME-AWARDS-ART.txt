@@ -1,0 +1,21 @@
+GAMEVAULT V0.10.1 — AWARDS ART
+Base: GameVault-Violet-Radar-Update.
+
+1. Faça uma cópia de segurança do projeto.
+2. Extraia este ZIP em uma pasta separada. Copie os cinco arquivos
+   para a pasta original (não apague nenhum outro arquivo).
+3. Atualize a página com Ctrl+F5. Se o servidor estiver parado, npm start.
+4. Abra #premiacoes e teste os anos e categorias.
+
+Os cards usam artes horizontais do catálogo (IGDB/Steam quando disponíveis),
+com capa como alternativa e fundo padrão quando não há imagem. Nenhum
+indicado é removido. Links de detalhes aparecem somente para jogos
+localizados pelo título. As categorias sem jogos, como criadores e equipes,
+permanecem textuais. A consulta de artes é feita perto da área visível,
+com até duas buscas simultâneas e cache em memória.
+
+O conteúdo editorial de indicações e vencedores foi mantido, sem nova
+verificação dos resultados. Não há alteração no servidor, SQL ou credenciais.
+Testes: node test-awards.mjs, node test-hero.mjs, node test-v08.mjs,
+node test-social.mjs e node test-news.mjs passaram. As imagens reais,
+interação no navegador e permissões do Supabase não foram testadas.

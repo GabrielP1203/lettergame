@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFile} from 'node:fs/promises';
+const js=await readFile(new URL('./app.js',import.meta.url),'utf8');
+const ctx=vm.createContext({esc:x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),remoteGames:new Map(),catalog:[],normalizeTitle:x=>x.toLowerCase()});
+vm.runInContext(js.slice(js.indexOf('const awardsGoty='),js.indexOf('function home(){')),ctx);
+const run=expr=>vm.runInContext(expr,ctx);
+assert.equal(run('Object.keys(awardsGoty).length'),13);
+assert.equal(run('awardsGoty[2025][0]'),'Clair Obscur: Expedition 33');
+assert.equal(run('awardsGoty[2026].length'),6);
+assert.match(run('awardsHome()'),/Grand Theft Auto VI/);
+assert.match(run('awardsHome()'),/#premiacoes\/2025/);
+for(let year=2014;year<=2026;year++){
+ const page=run(`awardsPage('${year}')`);
+ assert.match(page,/Indicados ao GOTY/);
+ assert.match(page,new RegExp('aria-current="page">'+year));
+ assert.equal((page.match(/aria-current="page"/g)||[]).length,1);
+ if(year<2026)assert.match(page,/★ Vencedor/);else assert.doesNotMatch(page,/★ Vencedor/);
+}
+assert.match(run("awardsPage('2024')"),/Batman: Arkham Shadow/);
+assert.match(run("awardsPage('2025')"),/Hades II/);
+assert.match(run("awardsPage('2026')"),/Resultado ainda não registrado/);
+assert.match(run("awardsPage('2014')"),/histórico anterior a 2022/);
+assert.equal(run("awardsPage('bad')"),run("awardsPage('2026')"));
+assert.match(js,/page==='premiacoes'\?awardsPage\(id\)/);
+const html=await readFile(new URL('./index.html',import.meta.url),'utf8');
+assert.match(html,/href="#premiacoes"/);
+assert.match(html,/app\.js\?v=0101awardsart/);
+console.log('OK: 13 edições, destaque inicial, histórico, categorias, estado pendente de 2026, rotas e fontes.');
+
+assert.match(run("awardsPage('2026')"),/data-award-name="Grand Theft Auto VI"/);
+assert.match(run("awardsPage('2025')"),/awards-art-card awards-winner/);
+assert.match(run("awardsPage('2026')"),/awards-art-symbol/);
+assert.match(run('awardsHome()'),/awards-home-art-grid/);
+assert.match(run("awardsPage('2025')"),/data-award-name="Clair Obscur: Expedition 33"/);
+assert.equal(run(`awardsFind('The Legend of Zelda: Ocarina of Time (2026)',2026,[{name:'The Legend of Zelda: Ocarina of Time',year:1998}])`),undefined);
+assert.equal(run(`awardsFind('Control Resonant',2026,[{name:'Control',year:2019}])`),undefined);
+console.log('OK: cartões de arte, fallback, categorias, proteção contra título/edição incorreta.');
+ctx.hdImage=x=>x;ctx.img=()=>'';
+assert.equal(run(`awardsArtUrls({id:1000000023,igdbId:23,hero:'https://images.igdb.com/example.jpg',cover:'https://images.igdb.com/cover.jpg'}).join('|')`),'https://images.igdb.com/example.jpg|https://images.igdb.com/cover.jpg');
+assert.equal(run(`awardsArtUrls({id:1000000023,igdbId:23,cover:'javascript:alert(1)'}).length`),0);
+console.log('OK: prioridade da arte horizontal e fallback de capa.');

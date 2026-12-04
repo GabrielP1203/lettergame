@@ -1,0 +1,6 @@
+GameVault V0.10.1 — Dynamic Hero
+Atualização incremental, baseada na Etapa 2 + Ajuste de Capas.
+Copie app.js, style.css e index.html sobre os arquivos de mesmo nome na pasta original. test-hero.mjs é opcional (teste automatizado). Preserve todos os demais arquivos, em especial .env, data/, .git e social.js. Não renomeie extensões manualmente. Faça backup antes.
+Inicie com npm start se o servidor estiver parado. Use Ctrl+F5 no navegador.
+O banner mantém título, botões, gradiente e imagem horizontal; alterna entre cinco jogos (Hades, Elden Ring, Baldur's Gate 3, Hollow Knight e Portal 2) a cada 8 segundos, com fade de 1 segundo. Começa aleatoriamente. Pausa com mouse, foco, aba oculta ou botão de pausa. Respeita preferência de movimento reduzido. Imagens indisponíveis são puladas nesta visita. A lista é fixa por enquanto; não é a central de premiações completa. As imagens externas dependem do CDN Steam.
+Testes: node test-hero.mjs; node test-v08.mjs; node test-social.mjs. O teste de carrossel simula imagens e temporizadores; o teste visual real ficou bloqueado no navegador do ambiente. Não foram testadas as imagens externas reais, IGDB ou Supabase real.

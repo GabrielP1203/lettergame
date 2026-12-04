@@ -1,0 +1,19 @@
+GAMEVAULT V0.10 — PERFIL UNIFICADO
+
+Atualização incremental da V0.10 Social Beta. Faça backup antes de instalar.
+Na branch social-v010, substitua somente app.js, social.js, index.html e style.css.
+Os dois arquivos test-*.mjs atualizados são opcionais para executar os testes.
+Preserve .env, data/, server.mjs, SQL e demais configurações.
+Reinicie com npm start e atualize localhost:3000 com Ctrl+F5.
+
+A navegação Meu perfil e o avatar abrem #conta; #perfil continua funcionando.
+O perfil de uma conta aprovada usa o apelido e a bio do Supabase.
+A seção Configurações da conta reúne edição, privacidade, nuvem e logout.
+Login, recuperação de senha e aprovação continuam na mesma página.
+O armazenamento local e a sincronização manual continuam como antes.
+Nenhuma migração SQL ou nova variável de ambiente é necessária.
+
+Validação: node --check app.js; node --check social.js;
+node test-v08.mjs; node test-social.mjs.
+Testes automatizados com ambiente e API simulados. Navegador e Supabase real
+não testados nesta atualização. Não publique na main antes de validar.

@@ -1,0 +1,17 @@
+GAMEVAULT V0.10.1 — AWARDS UPDATE
+Atualização incremental baseada no pacote Dynamic Hero Fade.
+Copie os 5 arquivos de código/testes e este README para a pasta original, substituindo apenas os arquivos correspondentes. Preserve .env, .gitignore, .git, data, games.js, taxonomy.js, server.mjs, social.js e os demais arquivos. Não execute SQL novo.
+Acesse localhost:3000 e pressione Ctrl+F5. Se o servidor estiver desligado, npm start.
+Novidades: seção de premiações na home, opção no menu, histórico do GOTY 2014–2026, vencedores por categoria 2022–2025, categorias 2026 com indicados de oito categorias adicionais no site e link oficial para as demais. 2026 ainda sem resultado registrado; cerimônia prevista para 10/12/2026. O histórico 2014–2021 contém apenas GOTY. Dados locais editoriais, sem atualização automática. A imagem de Expedition 33 usa artwork externo da Steam; carregamento real não verificado.
+Fontes consultadas em 04/12/2026:
+https://thegameawards.com/categories
+https://thegameawards.com/winners/game-of-the-year
+https://thegameawards.com/news/tga-returns-december-10-2026
+https://thegameawards.com/rewind/year-2022
+https://thegameawards.com/rewind/year-2023
+https://thegameawards.com/rewind/year-2024
+https://thegameawards.com/rewind/year-2025
+https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year
+https://www.gematsu.com/2026/11/the-game-awards-2026-nominees-announced
+https://store.steampowered.com/app/1903340/clair_obscur_expedition_33/
+Testes: node --check app.js; node test-awards.mjs; node test-hero.mjs; node test-social.mjs (API simulada). A suíte test-v08.mjs não pôde ser executada nesta cópia por falta de games.js, que deve ser preservado no projeto local. Não houve validação visual nem teste com serviços reais.

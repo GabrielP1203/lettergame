@@ -1,0 +1,46 @@
+GAMEVAULT V0.10.1 — SOCIAL IMPROVEMENT
+Base: Violet Awards, com as correções anteriores de capas e Dynamic Hero.
+
+1. Faça uma cópia de segurança do projeto e do banco. No SQL Editor do
+   Supabase, abra e execute supabase-v0101-social.sql (migração incremental).
+   O SQL original supabase-v010.sql precisa já estar instalado. NÃO execute
+   o SQL original novamente. A migração adiciona avatar a gv_profiles,
+   concede apenas INSERT/UPDATE dessa coluna à role authenticated e limita
+   a frequência de atualizações. Não modifica RLS nem dados existentes.
+2. Copie app.js, social.js, style.css e index.html para a pasta original,
+   substituindo os correspondentes. Copie também os três testes atualizados
+   (test-v08.mjs, test-social.mjs, test-awards.mjs). Preserve .env, .git,
+   .gitignore, data, games.js, server.mjs e os outros arquivos.
+3. Se o servidor estiver desligado, npm start. Abra localhost:3000 e use
+   Ctrl+F5. Não precisa mudar Brevo, instalar dependências ou editar Render.
+
+TESTE ENTRE DUAS CONTAS APROVADAS
+- Meu perfil > Editar perfil e conta: escolha uma ilustração/ícone de jogo
+  JPG, PNG ou WebP até 5 MB e salve. A imagem é recortada para 128x128 e
+  armazenada como JPEG pequeno; não use fotos pessoais, documentos ou
+  informações de identificação. Remover imagem restaura as iniciais.
+- Abra a Comunidade e o perfil de um jogador pelo apelido. Confira que
+  avatares, seguidores visíveis e reviews aparecem. Privado ou bloqueado
+  deve aparecer como indisponível para a outra conta.
+- Confira a capa em cada review; se indisponível, a review permanece.
+- Seguir, comentar e curtir com uma conta. O sino da outra é consultado a
+  cada 60 s quando a aba está visível. Abrir a aba de notificações marca
+  as recentes como lidas neste navegador; use Atualizar se necessário.
+- Filtros Recentes, Populares (das 40 reviews recentes) e Seguindo.
+- Compartilhar perfil gera um link que exige conta aprovada e visibilidade
+  do perfil. Em localhost, o link só funciona no próprio ambiente local.
+  Nenhum dado da biblioteca, diário ou favoritos privados é compartilhado.
+- Teste denúncia, bloqueio, privacidade e confirmação de exclusão de posts.
+
+TESTES LOCAIS (opcionais)
+node test-v08.mjs
+node test-social.mjs
+node test-hero.mjs
+node test-awards.mjs
+Os testes simulam APIs e não substituem a verificação do Supabase real.
+
+LIMITES: contadores respeitam RLS (somente relações visíveis); notificações
+recentes são limitadas a 30, leitura é local ao navegador, sem push.
+Uploads são destinados à beta restrita e precisam de moderação humana.
+Compartilhamento de listas e alteração de senha conectado ficam pendentes.
+Não publicar antes dos testes de privacidade e da auditoria de permissões.

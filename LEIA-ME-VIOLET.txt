@@ -1,0 +1,16 @@
+GAMEVAULT V0.10.1 — VIOLET PREVIEW / ETAPA 1
+
+Instalação incremental sobre V0.10 Perfil Unificado. Não é o projeto completo.
+1. Pare npm start (Ctrl+C). Faça cópia de segurança de toda a pasta do projeto, localmente.
+2. Extraia este ZIP em uma pasta separada; copie apenas os arquivos incluídos para a pasta existente gamevault, aceitando substituir os homônimos. NÃO apague o conteúdo da pasta de destino.
+3. Preserve .env, .gitignore, .git/, data/, games.js, catalog.mjs, taxonomy.js, import-catalog.mjs, SQL e outros arquivos existentes.
+4. Execute npm install; npm start. Abra http://localhost:3000 e Ctrl+F5.
+5. Confira /api/version (0.10.1), menu, perfil pelo avatar, busca, descoberta, calendário, ranking, detalhes e denúncias. Não publique antes dos testes e da auditoria de permissões.
+
+Implementado: roxo, menu, perfil só pelo avatar no cabeçalho, ocultação de resultados sem capa (incluindo falha de carregamento no navegador), ranking IGDB por plataforma (20 avaliações mínimas; nota combinada do jogo), links de vídeos IGDB/YouTube, distintivos textuais de plataforma, indicadores de carregamento, changelog e rota 404 dentro do site. Preservadas as correções manuais conhecidas de denúncias e iniciais das reviews.
+
+O catálogo usa IGDB com cover != null quando conectada; sem conexão, exibe registros locais com endereço de capa conhecido. Capas quebradas são ocultadas no catálogo, não na biblioteca. Os jogos não são apagados; IDs antigos, registros e detalhes diretos são preservados. A quantidade de registros da base aberta não é a quantidade de capas disponíveis. Busca IGDB limitada aos 150 resultados mais relevantes; tenta enriquecer até 24 candidatos locais sem capa por consulta. Sem prometer recuperação de todas as capas.
+
+Testes executados: sintaxe, test-v08.mjs, test-social.mjs, HTTP local sem credenciais. Não testado com Supabase ou IGDB real, nem Render. Os vídeos abrem no YouTube; não há autoplay. Os distintivos de plataforma ainda não são logotipos oficiais. A 404 é uma rota interna da SPA. Nenhum SQL novo. E-mails personalizados ficam no Supabase e não são substituídos.
+
+Próximas etapas: tradução PT-BR com cache e fonte de tradução definida; central GOTY com fonte verificada; fotos/avatares, capas nas reviews, perfis e listas compartilháveis com autorização, seguidores/contadores, notificações, filtros, feedback e configurações. Manter privacidade padrão e acesso beta aprovado. Revisar e testar funcionalidades que já existiam (ordenação, confirmação de exclusão, spoilers) antes de ampliar. As demais ideias reservadas continuam no backlog.
