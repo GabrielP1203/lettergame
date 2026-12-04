@@ -25,7 +25,7 @@ assert.equal(run("awardsPage('bad')"),run("awardsPage('2026')"));
 assert.match(js,/page==='premiacoes'\?awardsPage\(id\)/);
 const html=await readFile(new URL('./index.html',import.meta.url),'utf8');
 assert.match(html,/href="#premiacoes"/);
-assert.match(html,/app\.js\?v=0101awardsart/);
+assert.match(html,/app\.js\?v=0102beta/);
 console.log('OK: 13 edições, destaque inicial, histórico, categorias, estado pendente de 2026, rotas e fontes.');
 
 assert.match(run("awardsPage('2026')"),/data-award-name="Grand Theft Auto VI"/);

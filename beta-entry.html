@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1118">
+<title>GameVault — Acesso à beta</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1118;--panel:#151b25;--line:#303748;--text:#eef1f7;--muted:#a1acbd;--violet:#c084fc}*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:radial-gradient(ellipse at 50% 10%,#251933 0%,var(--bg) 55%);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text)}main{width:min(100%,470px)}.brand{display:flex;justify-content:center;align-items:center;gap:12px;font-size:32px;font-weight:750;letter-spacing:-1.5px;margin-bottom:6px}.brand strong,.logo{color:var(--violet)}.logo{font-size:40px;line-height:1}.edition,.eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--violet);text-transform:uppercase}.edition{text-align:center;margin:0 0 28px}.panel{padding:32px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 70px #0004}.eyebrow{margin:0 0 12px}h1{font-size:clamp(26px,6vw,34px);line-height:1.15;letter-spacing:-1.2px;margin:0 0 12px}p{color:var(--muted);margin:0 0 24px}label{display:block;font-size:14px;font-weight:600;margin:0 0 8px}.field{display:flex;align-items:center;border:1px solid #465064;border-radius:9px;background:var(--bg);overflow:hidden}.field:focus-within{outline:2px solid var(--violet);outline-offset:2px}input{min-width:0;width:100%;border:0;background:none;color:var(--text);font:inherit;padding:13px;outline:none}button{font:inherit;cursor:pointer;border:0;border-radius:8px}button:focus-visible{outline:2px solid var(--violet);outline-offset:4px}.show{font-size:13px;color:var(--muted);background:transparent;padding:12px;flex-shrink:0}.enter{margin-top:14px;width:100%;padding:13px;background:var(--violet);color:#17101f;font-weight:750}.enter:hover{background:#d6a8ff}.enter:disabled{opacity:.65;cursor:wait}.status{margin:12px 0 0;min-height:24px;font-size:13px;color:var(--muted)}.status.error{color:#fda4af}.note{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;margin:24px 0 0}@media(max-width:440px){.panel{padding:23px}.brand{font-size:29px}}@media(prefers-reduced-motion:no-preference){.enter{transition:background .2s}}
+</style>
+<script src="/beta-entry.js" defer></script>
+</head>
+<body><main>
+<div class="brand"><span class="logo" aria-hidden="true">◈</span><span>game<strong>vault</strong></span></div>
+<p class="edition">V0.10.2 / Private beta</p>
+<section class="panel" aria-labelledby="heading">
+<p class="eyebrow">Seu universo gamer</p>
+<h1 id="heading">Bem-vindo ao GameVault.</h1>
+<p>Insira seu código de acesso para continuar.</p>
+<form id="beta-form" method="post" action="/beta/login">
+<label for="code">Código de acesso à beta</label>
+<div class="field"><input id="code" name="code" type="password" required maxlength="256" autocomplete="current-password" autocapitalize="none" spellcheck="false" placeholder="Código de acesso"><button class="show" id="show-code" type="button" aria-controls="code" aria-pressed="false">Mostrar</button></div>
+<button class="enter" id="enter" type="submit">Entrar no GameVault</button>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<noscript><p>Ative o JavaScript para acessar a beta e preservar os links de autenticação.</p></noscript>
+</form>
+<p class="note">Acesso exclusivo aos testadores. A comunidade exige uma conta aprovada separadamente. Não compartilhe o código de acesso.</p>
+</section>
+<footer>GameVault — Seu universo. Suas histórias.</footer>
+</main></body></html>

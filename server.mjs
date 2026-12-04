@@ -1,7 +1,7 @@
 import {createNewsLoader} from './news.mjs';
 import {classify,isExtra,identity,termsFor,matchesTax,taxonomy,norm} from './taxonomy.js';
 import http from 'node:http';
-import {createHash,timingSafeEqual} from 'node:crypto';
+import {createBetaAccess} from './beta-access.mjs';
 import {loadCatalog,indexCatalog} from './catalog.mjs';
 import {catalog,normalizeTitle} from './games.js';
 import {readFile} from 'node:fs/promises';
@@ -10,18 +10,11 @@ import {dirname,join} from 'node:path';
 const root=dirname(fileURLToPath(import.meta.url));
 const client=process.env.TWITCH_CLIENT_ID, secret=process.env.TWITCH_CLIENT_SECRET;
 const configured=Boolean(client&&secret);
-const VERSION='0.10.1';
+const VERSION='0.10.2';
 const onRender=process.env.RENDER==='true';
 const betaPassword=process.env.BETA_PASSWORD||'';
 if(onRender&&betaPassword.length<20)throw Error('Configure BETA_PASSWORD com pelo menos 20 caracteres.');
-const hash=s=>createHash('sha256').update(s).digest();
-const expected=hash('beta:'+betaPassword);
-function authorized(req){
- if(!betaPassword)return true;
- const h=req.headers.authorization||'';
- if(!h.startsWith('Basic '))return false;
- try{return timingSafeEqual(hash(Buffer.from(h.slice(6),'base64').toString('utf8')),expected);}catch{return false;}
-}
+const betaAccess=createBetaAccess({password:betaPassword,secure:onRender});
 let minute=Date.now(),apiCalls=0;
 function allowApi(){const now=Date.now();if(now-minute>=60000){minute=now;apiCalls=0;}return ++apiCalls<=120;}
 let pending=0;
@@ -154,14 +147,14 @@ const getNews=createNewsLoader();
 const server=http.createServer(async(req,res)=>{
  try{
   const u=new URL(req.url,'http://localhost');const path=u.pathname;res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Frame-Options','DENY');res.setHeader('X-Content-Type-Options','nosniff');
+  if(path==='/healthz'&&req.method==='GET')return json(res,200,{ok:true});
+  if(await betaAccess.handle(req,res,path))return;
   if(req.method!=='GET')return json(res,405,{error:'Método não permitido.'});
-  if(path==='/healthz')return json(res,200,{ok:true});
-  if(!authorized(req)){res.setHeader('WWW-Authenticate','Basic realm="GameVault Beta", charset="UTF-8"');return json(res,401,{error:'Acesso beta restrito.'});}
   if(path.startsWith('/api/')&&!allowApi()){res.setHeader('Retry-After','60');return json(res,429,{error:'Limite temporário de consultas. Tente novamente em um minuto.'});}
 
   if(path==='/api/social-config'){const url=process.env.SUPABASE_URL||'',key=process.env.SUPABASE_PUBLISHABLE_KEY||'';const valid=/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(url)&&/^sb_publishable_[A-Za-z0-9_-]+$/.test(key);return json(res,200,valid?{enabled:true,url:url.replace(/\/$/,''),key}:{enabled:false});}
   if(path==='/api/igdb-status'){if(!configured)return json(res,200,{connected:false,message:'Credenciais ausentes.'});try{await igdb('games','fields id; limit 1;');return json(res,200,{connected:true,message:'IGDB conectada.'});}catch(e){return json(res,200,{connected:false,message:e.message});}}
-  if(path==='/api/version')return json(res,200,{version:VERSION,features:['calendar','similar','igdb-status','taxonomy','social-beta','cover-filter','ranking','videos','violet-navigation','platform-logos','summary-translation']});
+  if(path==='/api/version')return json(res,200,{version:VERSION,features:['calendar','similar','igdb-status','taxonomy','social-beta','cover-filter','ranking','videos','violet-navigation','platform-logos','summary-translation','beta-access-cookie']});
   if(path==='/api/news')return json(res,200,await getNews());
   if(path==='/api/status')return json(res,200,{version:VERSION,configured:configured||localReady,igdb:configured,localCount:localReady?openCatalog.count:0,seedCount:catalog.length,source:localReady?'Wikidata':'IGDB'});
   if(path.startsWith('/api/')){
@@ -173,7 +166,7 @@ const server=http.createServer(async(req,res)=>{
    if(/^\/api\/games\/\d+$/.test(path)){const id=Number(path.split('/').pop());const g=openCatalog.byId.get(id);if(g){if(configured){try{return json(res,200,(await enrichPage([g]))[0]);}catch{}}return json(res,200,g);}if(id>=2000000000)return json(res,404,{error:'Jogo não encontrado na base aberta.'});if(!configured)return json(res,503,{error:'IGDB indisponível.'});const igdbId=id>=1000000000?id-1000000000:id;const rs=await igdb('games',`fields ${fields}; where id = ${igdbId} & themes != (42); limit 1;`);return rs.length?json(res,200,normalize(rs[0])):json(res,404,{error:'Jogo não encontrado.'});}
    return json(res,404,{error:'Rota inexistente.'});
   }
-  const f=staticFiles[path];if(path==='/'||path==='/index.html'){res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");}if(!f)return json(res,404,{error:'Arquivo não encontrado.'});res.writeHead(200,{'Content-Type':f[1]+'; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':'private, no-cache'});res.end(await readFile(join(root,f[0])));
+  const f=staticFiles[path];if(path==='/'||path==='/index.html'){res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");}if(!f)return json(res,404,{error:'Arquivo não encontrado.'});res.writeHead(200,{'Content-Type':f[1]+'; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':'private, no-store'});res.end(await readFile(join(root,f[0])));
  }catch(e){json(res,502,{error:e.message||'Falha de conexão com o catálogo.'});}
 });
 server.listen(Number(process.env.PORT||3000),(onRender?'0.0.0.0':'127.0.0.1'),()=>console.log('GameVault V'+VERSION+': http://localhost:'+(process.env.PORT||3000)+(localReady?' — '+rows.length+' jogos da base aberta':configured?' — IGDB configurada':' — catálogo local de demonstração')));
